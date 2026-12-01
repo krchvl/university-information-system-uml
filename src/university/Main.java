@@ -21,6 +21,9 @@ public class Main {
             System.out.println("0 - выход");
             System.out.print("> ");
 
+            if (!scanner.hasNextLine()) {
+                break;
+            }
             String command = scanner.nextLine().trim();
 
             if (command.equals("0")) {
