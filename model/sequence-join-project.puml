@@ -13,6 +13,11 @@ activate uni
 uni --> admin : Employee
 deactivate uni
 
+admin -> uni : findProject(name)
+activate uni
+uni --> admin : Project
+deactivate uni
+
 admin -> emp : joinProject(project, hours)
 activate emp
 emp -> project : addParticipant(this, hours)

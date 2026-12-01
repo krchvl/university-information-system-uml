@@ -77,8 +77,8 @@ diagrams.sh         перерисовка диаграмм
 ## Поведение
 
 Для UC5 построена диаграмма последовательности. Объекты на ней — экземпляры классов модели,
-сообщения — вызовы методов, которые есть в коде: `findEmployee`, `joinProject`, `addParticipant`
-и конструктор `ProjectAssignment`.
+сообщения — вызовы методов, которые есть в коде: `findEmployee`, `findProject`, `joinProject`,
+`addParticipant` и конструктор `ProjectAssignment`.
 
 ![Диаграмма последовательности](docs/diagrams/sequence-join-project.png)
 
