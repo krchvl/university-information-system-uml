@@ -31,6 +31,9 @@ public class University {
     }
 
     public void appointDean(Faculty faculty, Dean dean) {
+        if (dean.getFaculty() != null && dean.getFaculty() != faculty) {
+            throw new IllegalStateException("декан уже назначен на другой факультет");
+        }
         hire(dean);
         faculty.setDean(dean);
     }
@@ -39,6 +42,17 @@ public class University {
         for (Employee employee : employees) {
             if (employee.getSocialSecurityNumber().equals(socialSecurityNumber)) {
                 return employee;
+            }
+        }
+        return null;
+    }
+
+    public Institute findInstitute(String name) {
+        for (Faculty faculty : faculties) {
+            for (Institute institute : faculty.getInstitutes()) {
+                if (institute.getName().equalsIgnoreCase(name)) {
+                    return institute;
+                }
             }
         }
         return null;

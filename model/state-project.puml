@@ -1,9 +1,13 @@
 @startuml state-project
-title Жизненный цикл проекта — диаграмма состояний (UC5)
+title UC10 «Управлять жизненным циклом проекта» — диаграмма состояний
 
-[*] --> Запланирован : new Project(name, startDate, endDate)
-Запланирован --> Активен : start()
-Активен --> Завершён : finish()
-Завершён --> [*]
+state "Запланирован\nPLANNED" as PLANNED
+state "Активен\nACTIVE" as ACTIVE
+state "Завершён\nCOMPLETED" as COMPLETED
+
+[*] --> PLANNED : new Project(name, startDate, endDate)
+PLANNED --> ACTIVE : start()
+ACTIVE --> COMPLETED : finish()
+COMPLETED --> [*]
 
 @enduml

@@ -17,10 +17,14 @@ public class Lecturer extends ResearchEmployee {
     }
 
     public void teachCourse(Course course) {
-        if (!courses.contains(course)) {
-            courses.add(course);
-            course.setLecturer(this);
+        if (courses.contains(course)) {
+            return;
         }
+        if (course.getLecturer() != null && course.getLecturer() != this) {
+            throw new IllegalStateException("курс уже закреплён за другим преподавателем");
+        }
+        courses.add(course);
+        course.setLecturer(this);
     }
 
     public int getWeeklyTeachingLoad() {

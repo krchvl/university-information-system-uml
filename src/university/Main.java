@@ -16,6 +16,8 @@ public class Main {
             System.out.println("3 - проекты");
             System.out.println("4 - учебная нагрузка");
             System.out.println("5 - назначить часы на проекте");
+            System.out.println("6 - отчёт по кафедре");
+            System.out.println("7 - запустить/завершить проект");
             System.out.println("0 - выход");
             System.out.print("> ");
 
@@ -33,6 +35,10 @@ public class Main {
                 printTeachingLoad(university);
             } else if (command.equals("5")) {
                 assignHours(university, scanner);
+            } else if (command.equals("6")) {
+                printInstituteReport(university, scanner);
+            } else if (command.equals("7")) {
+                manageProject(university, scanner);
             } else {
                 System.out.println("неизвестная команда");
             }
@@ -127,6 +133,43 @@ public class Main {
             for (Course course : lecturer.getCourses()) {
                 System.out.println("    " + course);
             }
+        }
+    }
+
+    private static void printInstituteReport(University university, Scanner scanner) {
+        System.out.print("кафедра: ");
+        String name = scanner.nextLine().trim();
+        Institute institute = university.findInstitute(name);
+        if (institute == null) {
+            System.out.println("кафедра не найдена");
+            return;
+        }
+        System.out.println(institute.getReport());
+    }
+
+    private static void manageProject(University university, Scanner scanner) {
+        System.out.print("проект: ");
+        String name = scanner.nextLine().trim();
+        Project project = university.findProject(name);
+        if (project == null) {
+            System.out.println("проект не найден");
+            return;
+        }
+
+        System.out.print("действие (start/finish): ");
+        String action = scanner.nextLine().trim();
+        try {
+            if (action.equals("start")) {
+                project.start();
+            } else if (action.equals("finish")) {
+                project.finish();
+            } else {
+                System.out.println("неизвестное действие");
+                return;
+            }
+            System.out.println("проект " + project.getName() + ": " + project.getState());
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
         }
     }
 

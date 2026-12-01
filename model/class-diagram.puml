@@ -66,6 +66,7 @@ class University {
   + hire(employee : Employee) : void
   + appointDean(faculty : Faculty, dean : Dean) : void
   + findEmployee(socialSecurityNumber : String) : Employee
+  + findInstitute(name : String) : Institute
   + findProject(name : String) : Project
   + getEmployeeCount() : int
   + getTotalProjectHours() : int
@@ -104,6 +105,7 @@ class Institute {
   ~ setFaculty(faculty : Faculty) : void
   + addMember(employee : ResearchEmployee) : void
   + getMembers() : List<ResearchEmployee>
+  + getReport() : String
   + toString() : String
 }
 
@@ -167,10 +169,10 @@ University "1" *-- "0..*" Faculty : факультеты >
 Faculty "1" *-- "0..*" Institute : кафедры >
 Faculty "1" -- "0..1" Dean : декан >
 University "1" -- "0..*" Employee : сотрудники >
-ResearchEmployee "1..*" -- "1..*" Institute : прикреплён >
+ResearchEmployee "0..*" -- "1..*" Institute : прикреплён >
 ResearchEmployee "1" -- "0..*" ProjectAssignment : участие >
 Project "1" *-- "0..*" ProjectAssignment : участники >
-Lecturer "0..*" -- "0..*" Course : ведёт >
-Project *-- State : состояние >
+Lecturer "0..1" -- "0..*" Course : ведёт >
+Project ..> State : состояние >
 
 @enduml
